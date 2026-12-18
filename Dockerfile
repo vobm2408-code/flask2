@@ -1,8 +1,9 @@
-FROM ubuntu
-RUN apt update -y
-RUN apt install python3 -y
-RUN mkdir /app1
-EXPOSE 5500
-COPY app.py /app1/
-CMD [ "python3","/app1/app.py" ]
+FROM python:3.12-slim
+RUN mkdir /app/
+COPY requirements.txt /app/
+RUN pip install -r /app/requirements.txt
+Copy app.py /app/
+EXPOSE 9500
+CMD [ "python3","/app/app.py" ]
+
   
